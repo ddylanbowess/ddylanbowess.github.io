@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="454" viewBox="0 0 420 454" role="img" aria-labelledby="title desc">
+  <title id="title">LOGICTRACK observation and replay dataflow</title>
+  <desc id="desc">A8 Mini footage with YOLO detections and the operator’s choice identify the selected subject. Its measured image position and a separate Kalman forecast feed the operator replay. In planned flight review, the replay is aligned with timestamped PX4 attitude and gimbal orientation logs.</desc>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".8" fill="#45617a" opacity=".53"/>
+    </pattern>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#b7c9da"/>
+    </marker>
+    <style>
+      .box { fill:#1a2938;stroke:#52687e }
+      .observed { fill:#163536;stroke:#61c5b6 }
+      .forecast { fill:#322c22;stroke:#ba9e62;stroke-dasharray:5 3 }
+      .wire { fill:none;stroke:#b7c9da;stroke-width:1.6;stroke-linejoin:round;marker-end:url(#tip) }
+      text { font:600 15px system-ui,sans-serif;fill:#e2eaf3;text-anchor:middle }
+      .detail { font-size:13px;font-weight:400;fill:#c0d0de }
+    </style>
+  </defs>
+  <rect width="420" height="454" rx="8" fill="#101a25"/>
+  <rect width="420" height="454" rx="8" fill="url(#dots)"/>
+  <g class="wire">
+    <path d="M106 67v14h71v13"/>
+    <path d="M314 67v14h-71v13"/>
+    <path d="M176 145v16h-70v15"/>
+    <path d="M244 145v16h70v15"/>
+    <path d="M106 229v18h67v15"/>
+    <path d="M314 229v18h-67v15"/>
+    <path d="M173 318v69"/>
+    <path d="M315 373v20h-35"/>
+  </g>
+  <rect class="box" x="16" y="15" width="180" height="52" rx="6"/>
+  <text x="106" y="37">A8 Mini video</text>
+  <text class="detail" x="106" y="56">YOLO detections in replay</text>
+  <rect class="box" x="224" y="15" width="180" height="52" rx="6"/>
+  <text x="314" y="37">Operator input</text>
+  <text class="detail" x="314" y="56">Select or confirm identity</text>
+  <rect class="box" x="96" y="96" width="228" height="49" rx="6"/>
+  <text x="210" y="117">Selected subject tracker</text>
+  <text class="detail" x="210" y="135">Jetson Orin NX</text>
+  <rect class="observed" x="16" y="178" width="180" height="51" rx="6"/>
+  <text x="106" y="199">Observed position</text>
+  <text class="detail" x="106" y="218">Measured in this frame</text>
+  <rect class="forecast" x="224" y="178" width="180" height="51" rx="6"/>
+  <text x="314" y="199">Kalman forecast</text>
+  <text class="detail" x="314" y="218">Future image position</text>
+  <rect class="box" x="78" y="264" width="264" height="54" rx="6"/>
+  <text x="210" y="286">Operator display or replay</text>
+  <text class="detail" x="210" y="306">Compare the forecast with later frames</text>
+  <rect class="box" x="231" y="331" width="170" height="42" rx="6"/>
+  <text class="detail" x="316" y="349">PX4 aircraft attitude</text>
+  <text class="detail" x="316" y="366">+ gimbal orientation logs</text>
+  <rect class="box" x="36" y="389" width="242" height="47" rx="6"/>
+  <text x="157" y="410">Time-aligned flight review</text>
+  <text class="detail" x="157" y="428">Planned telemetry integration</text>
+</svg>
