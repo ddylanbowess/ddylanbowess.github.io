@@ -49,15 +49,40 @@
         <div class="details-grid">
           <div>
             <h4>Doberman V1</h4>
-            <p>Designed and built Doberman V1 in my dorm room, from CAD and printed parts to an assembled aircraft. The design used a semi-monocoque fuselage and a custom X-tail, with an ArduPilot mixer for the four tail surfaces. Integrated onboard detection with the flight controls; bench testing demonstrated the detection-to-control movement pipeline. Built a custom detection dataset with annotations and backgrounds reflecting the flight-test environment; the dataset screenshot shows 17,150 items.</p>
+            <p>Designed and built Doberman V1 in my dorm room, from CAD and printed parts to an assembled aircraft. The design used a semi-monocoque fuselage and a custom X-tail, with an ArduPilot mixer for the four tail surfaces. Integrated onboard detection with the flight controls; bench testing demonstrated the detection-to-control movement pipeline. Built a custom detection dataset with annotations and backgrounds reflecting the flight-test environment.</p>
             <p class="specs"><strong>Airframe:</strong> 3 kg all-up weight · 1.3 m wingspan · SD7062 airfoil<br><strong>Flight test:</strong> 45 minutes on first flight · 18 m/s measured cruise speed<br><strong>Vision bench test:</strong> ~70 ms inference · ~120 ms end-to-end latency</p>
           </div>
           <div>
             <h4>Doberman V2</h4>
             <p>I’m developing a redesigned airframe and vision system based on V1’s flight tests. The onboard pipeline uses a Jetson Orin NX, YOLOv26s, optical flow, and Kalman filtering, with development and bench testing underway.</p>
-            <p>The vision system is being developed for selection between multiple targets, stabilized video with 6× zoom, and continued target tracking. Optical flow and Kalman filtering are intended to estimate relative image motion and predict a target’s position up to two seconds ahead.</p>
+            <p>The vision system is being developed for selection between multiple targets, stabilized video with 6× zoom, and continued target tracking. I’m developing a tracker that uses optical flow and Kalman filtering to predict where the target will appear in the image, with a goal of looking up to two seconds ahead. The planned intercept logic takes into account how quickly the line of sight to the target is changing and how quickly Doberman can respond at its current airspeed.</p>
           </div>
         </div>
+        <section class="logictrack" id="logictrack" aria-labelledby="logictrack-title">
+          <header class="logictrack-header">
+            <p class="eyebrow">Doberman V2 · Proposed observation mode</p>
+            <h4 id="logictrack-title">LOGICTRACK</h4>
+            <p>The goal is to observe one operator-selected drone while Doberman loiters at a chosen distance. If the subject disappears, the selection stays active until the operator releases it.</p>
+          </header>
+          <div class="logictrack-grid">
+            <figure class="logictrack-states">
+              <h5>Who’s in frame?</h5>
+              <a href="assets/logictrack-states.svg" aria-label="Open the full-size operator selection diagram">
+                <img src="assets/logictrack-states.svg" width="420" height="348" alt="Selecting a drone starts its track. An ambiguous or lost sighting requires operator confirmation. Release returns either state to awaiting selection." loading="lazy">
+              </a>
+              <figcaption>A second detection can’t silently replace the selected drone.</figcaption>
+            </figure>
+            <div class="logictrack-flow">
+              <h5>From camera to replay</h5>
+              <ol>
+                <li><strong>Record the camera view</strong><span>The SIYI A8 Mini saves video during a pilot-supervised loiter.</span></li>
+                <li><strong>Mark the observation</strong><span>In replay, YOLO detections on the Jetson Orin NX let the operator select a subject and review its observed position.</span></li>
+                <li><strong>Compare the prediction</strong><span>A Kalman filter forecasts where the subject may appear in the image. The goal is to compare that forecast with footage up to two seconds later.</span></li>
+              </ol>
+            </div>
+          </div>
+          <p class="logictrack-review"><strong>Planned flight review</strong> Align video frames with PX4 aircraft attitude and gimbal orientation to see how aircraft motion and camera pans affect the image.</p>
+        </section>
         <section class="postmortem" aria-labelledby="postmortem-title">
           <h4 id="postmortem-title">What V1 taught me</h4>
           <p>Doberman V1 crashed on both of its flight attempts. After 45 minutes on the first flight, the aircraft reached approximately 25 m/s with the X-tail at maximum deflection. I had underestimated the resulting root bending moment, and the load tore the brass inserts out of the lower-left tail surface’s PETG mount. I addressed the failure by limiting maximum deflection and using a deeper mount with longer brass inserts for more engagement. On the second flight, a hard crash after takeoff in strong crosswinds caused the landing gear to come apart. An uneven runway and limited low-speed roll authority from the X-tail-only layout also made the takeoff challenging.</p>
