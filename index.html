@@ -65,21 +65,20 @@
             <p>The goal is to observe one operator-selected drone while Doberman loiters at a chosen distance. If the subject disappears, the selection stays active until the operator releases it.</p>
           </header>
           <div class="logictrack-grid">
-            <figure class="logictrack-states">
-              <h5>Who’s in frame?</h5>
+            <figure class="logictrack-figure">
+              <h5>1. What happens to the operator’s selection?</h5>
               <a href="assets/logictrack-states.svg" aria-label="Open the full-size operator selection diagram">
                 <img src="assets/logictrack-states.svg" width="420" height="348" alt="Selecting a drone starts its track. An ambiguous or lost sighting requires operator confirmation. Release returns either state to awaiting selection." loading="lazy">
               </a>
               <figcaption>A second detection can’t silently replace the selected drone.</figcaption>
             </figure>
-            <div class="logictrack-flow">
-              <h5>From camera to replay</h5>
-              <ol>
-                <li><strong>Record the camera view</strong><span>The SIYI A8 Mini saves video during a pilot-supervised loiter.</span></li>
-                <li><strong>Mark the observation</strong><span>In replay, YOLO detections on the Jetson Orin NX let the operator select a subject and review its observed position.</span></li>
-                <li><strong>Compare the prediction</strong><span>A Kalman filter forecasts where the subject may appear in the image. The goal is to compare that forecast with footage up to two seconds later.</span></li>
-              </ol>
-            </div>
+            <figure class="logictrack-figure">
+              <h5>2. What information reaches the operator?</h5>
+              <a href="assets/logictrack-dataflow.svg" aria-label="Open the full-size observation dataflow diagram">
+                <img src="assets/logictrack-dataflow.svg" width="420" height="454" alt="Video detections and operator input feed the selected track. The display shows measured and predicted image positions. Flight review adds aircraft and gimbal logs when available." loading="lazy">
+              </a>
+              <figcaption>The proposed two-second forecast can be checked against the same drone’s observed position in a later frame.</figcaption>
+            </figure>
           </div>
           <p class="logictrack-review"><strong>Planned flight review</strong> Align video frames with PX4 aircraft attitude and gimbal orientation to see how aircraft motion and camera pans affect the image.</p>
         </section>
