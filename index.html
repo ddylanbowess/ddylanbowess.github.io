@@ -83,9 +83,6 @@
             <figcaption>I used YOLOv8n on the Raspberry Pi and left optical flow out of V1 because it slowed inference. Without optical flow, a jump in the detection was a reason to stop relying on that track.</figcaption>
           </figure>
         </section>
-        <div class="project-links">
-          <a href="https://github.com/ddylanbowess/ArduPilot-XTail-Mixer" target="_blank" rel="noopener noreferrer">X-tail mixer</a>
-        </div>
         <section class="postmortem" aria-labelledby="postmortem-title">
           <h4 id="postmortem-title">What V1 taught me</h4>
           <p>Doberman V1 crashed on both of its flight attempts. After 45 minutes on the first flight, the aircraft reached approximately 25 m/s with the X-tail at maximum deflection. I had underestimated the resulting root bending moment, and the load tore the brass inserts out of the lower-left tail surface’s PETG mount. I addressed the failure by limiting maximum deflection and using a deeper mount with longer brass inserts for more engagement. On the second flight, a hard crash after takeoff in strong crosswinds caused the landing gear to come apart. An uneven runway and limited low-speed roll authority from the X-tail-only layout also made the takeoff challenging.</p>
