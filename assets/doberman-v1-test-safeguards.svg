@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 296" width="560" height="296" role="img" aria-labelledby="title desc">
+  <title id="title">Doberman V1 test safeguards</title>
+  <desc id="desc">Two conditions could end the pilot-supervised test mode. The altitude guard requested wings level and a return to loiter. A sudden change in the image track ended the run because subject identity was uncertain.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".85" fill="#45617a" opacity=".55"/>
+    </pattern>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#a2b8cd"/>
+    </marker>
+    <style>
+      text { font-family:system-ui,sans-serif; text-anchor:middle; fill:#e6eef7 }
+      .label { font-size:19px; font-weight:600 }
+      .detail { font-size:15px; fill:#c2d0dd }
+      .wire { fill:none; stroke:#a2b8cd; stroke-width:1.7; marker-end:url(#tip) }
+    </style>
+  </defs>
+  <rect width="560" height="296" rx="8" fill="#101a25"/>
+  <rect width="560" height="296" rx="8" fill="url(#grid)"/>
+  <rect x="125" y="18" width="310" height="44" rx="6" fill="#1c2b3b" stroke="#6282a0"/>
+  <text x="280" y="46" class="label">Pilot-supervised test mode</text>
+  <path d="M280 62v19" stroke="#a2b8cd" stroke-width="1.7"/>
+  <path class="wire" d="M280 81H142v20"/>
+  <path class="wire" d="M280 81h138v20"/>
+  <g fill="#302b23" stroke="#ba9e62">
+    <rect x="17" y="105" width="250" height="63" rx="6"/>
+    <rect x="293" y="105" width="250" height="63" rx="6"/>
+  </g>
+  <text x="142" y="132" class="label">Low altitude</text>
+  <text x="142" y="154" class="detail">Altitude guard trips</text>
+  <text x="418" y="132" class="label">Image track jumps</text>
+  <text x="418" y="154" class="detail">Subject identity is uncertain</text>
+  <path class="wire" d="M142 169v25"/>
+  <path class="wire" d="M418 169v25"/>
+  <g fill="#193336" stroke="#66b8ac">
+    <rect x="17" y="198" width="250" height="74" rx="6"/>
+    <rect x="293" y="198" width="250" height="74" rx="6"/>
+  </g>
+  <text x="142" y="228" class="label">Return to loiter</text>
+  <text x="142" y="252" class="detail">Wings-level request first</text>
+  <text x="418" y="228" class="label">End the run</text>
+  <text x="418" y="252" class="detail">Discontinue the current track</text>
+</svg>
