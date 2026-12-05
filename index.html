@@ -70,7 +70,7 @@
         </div>
         <div class="project-video">
           <h4>Doberman V1: onboard computer vision demonstration</h4>
-          <p class="video-description">The Raspberry Pi ran YOLOv8n and sent attitude commands to the flight controller. I can discuss how the Pi generated and transmitted those commands in an interview, subject to applicable U.S. export controls.</p>
+          <p class="video-description">The Raspberry Pi ran YOLOv8n and sent attitude commands to the flight controller. I tuned the controller gains to reduce oscillation between successive attitude requests. V1 also issued a throttle request. I can discuss how the Pi generated and transmitted those commands in an interview, subject to applicable U.S. export controls.</p>
           <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/ufQdRsnHsYo" title="Doberman onboard computer vision demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
           <a href="https://youtu.be/ufQdRsnHsYo" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
         </div>
@@ -78,7 +78,7 @@
           <h4 id="v1-safeguards-title">Doberman V1 · Onboard vision and test-mode logic</h4>
           <figure class="wiring-figure" style="max-width: 700px">
             <a href="assets/doberman-v1-test-safeguards.svg" aria-label="Open the full-size V1 test-mode diagram">
-              <img src="assets/doberman-v1-test-safeguards.svg" width="680" height="558" loading="lazy" alt="The pilot’s selection of intercept mode permitted attitude requests from the Raspberry Pi to the flight controller. Any one of three conditions triggered the same recovery sequence: altitude below 40 m, a sudden jump in the detected image position, or loss of the target for more than 10 consecutive frames. V1 requested wings level, then returned to loiter.">
+              <img src="assets/doberman-v1-test-safeguards.svg" width="680" height="592" loading="lazy" alt="The pilot’s selection of intercept mode permitted attitude requests from the Raspberry Pi to the flight controller. I tuned the controller gains to reduce oscillation between successive attitude requests. V1 also issued a throttle request. Any one of three conditions triggered the same recovery sequence: altitude below 40 m, a sudden jump in the detected image position, or loss of the target for more than 10 consecutive frames. V1 requested wings level, then returned to loiter.">
             </a>
             <figcaption>I used YOLOv8n on the Raspberry Pi and left optical flow out of V1 because it slowed inference. Without optical flow, a jump in the detection was a reason to stop relying on that track.</figcaption>
           </figure>
