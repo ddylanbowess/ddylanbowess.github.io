@@ -29,7 +29,7 @@
   <rect x="35" y="168" width="610" height="125" rx="6" fill="#1b2530" stroke="#8396a8" stroke-dasharray="5 4"/>
   <text class="title" x="340" y="197" text-anchor="middle">Attitude and throttle requests</text>
   <text x="340" y="224" text-anchor="middle">I tuned the gains to reduce oscillation between successive attitude requests.</text>
-  <text x="340" y="256" text-anchor="middle">I can discuss command generation and transmission in an interview,</text>
+  <text x="340" y="256" text-anchor="middle">I can discuss V1’s intercept path behavior in more detail in any interview,</text>
   <text x="340" y="278" text-anchor="middle">subject to applicable U.S. export controls.</text>
   <g transform="translate(0 34)">
   <path d="M340 260v36" stroke="#a9bdcf" stroke-width="1.6"/>
