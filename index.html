@@ -74,6 +74,15 @@
           <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/ufQdRsnHsYo" title="Doberman onboard computer vision demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
           <a href="https://youtu.be/ufQdRsnHsYo" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
         </div>
+        <section class="gallery-section" id="v1-safeguards" aria-labelledby="v1-safeguards-title">
+          <h4 id="v1-safeguards-title">Doberman V1 · When a test run ended</h4>
+          <figure class="wiring-figure" style="max-width: 700px">
+            <a href="assets/doberman-v1-test-safeguards.svg" aria-label="Open the full-size V1 safeguards diagram">
+              <img src="assets/doberman-v1-test-safeguards.svg" width="560" height="296" loading="lazy" alt="Two independent exits. The altitude guard requested wings level and a return to loiter. A sudden image-track jump ended the run because the detection might belong to a different drone.">
+            </a>
+            <figcaption>I used YOLOv8n on the Raspberry Pi and left optical flow out of V1 because it slowed inference. A sudden jump in the detected position was enough to end the run.</figcaption>
+          </figure>
+        </section>
         <div class="project-links">
           <a href="https://github.com/ddylanbowess/ArduPilot-XTail-Mixer" target="_blank" rel="noopener noreferrer">X-tail mixer</a>
         </div>
