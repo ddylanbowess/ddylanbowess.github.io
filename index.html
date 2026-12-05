@@ -70,7 +70,7 @@
         </div>
         <div class="project-video">
           <h4>Doberman V1: onboard computer vision demonstration</h4>
-          <p class="video-description">V1 used YOLOv8n for detection, mapped the target’s pixel error, and sent attitude commands to the flight controller.</p>
+          <p class="video-description">The Raspberry Pi ran YOLOv8n and sent attitude commands to the flight controller. I’ve redacted the command-generation details from this public write-up. I’m happy to discuss that work in an interview.</p>
           <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/ufQdRsnHsYo" title="Doberman onboard computer vision demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
           <a href="https://youtu.be/ufQdRsnHsYo" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
         </div>
@@ -78,7 +78,7 @@
           <h4 id="v1-safeguards-title">Doberman V1 · When a test run ended</h4>
           <figure class="wiring-figure" style="max-width: 700px">
             <a href="assets/doberman-v1-test-safeguards.svg" aria-label="Open the full-size V1 safeguards diagram">
-              <img src="assets/doberman-v1-test-safeguards.svg" width="560" height="296" loading="lazy" alt="Two independent exits. The altitude guard requested wings level and a return to loiter. A sudden image-track jump ended the run because the detection might belong to a different drone.">
+              <img src="assets/doberman-v1-test-safeguards.svg" width="560" height="320" loading="lazy" alt="The Raspberry Pi sent attitude commands to the flight controller under pilot supervision. Two conditions ended the run. The altitude guard requested wings level and a return to loiter. A sudden image-track jump ended the run because the detection might belong to a different drone.">
             </a>
             <figcaption>I used YOLOv8n on the Raspberry Pi and left optical flow out of V1 because it slowed inference. A sudden jump in the detected position was enough to end the run.</figcaption>
           </figure>
